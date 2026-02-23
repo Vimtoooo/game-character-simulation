@@ -11,4 +11,6 @@ public abstract class Entity {
     public abstract Boolean isAlive();
 
     public abstract void learnAbility(Ability ability);
+
+    public abstract String stats();
 }

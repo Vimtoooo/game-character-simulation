@@ -1,30 +1,54 @@
 import java.util.ArrayList;
+import java.util.List;
 
 public class Character extends Entity {
+
+    // Class Attribute
+    private final List<String> VALID_CHARACTERS = new ArrayList<>(List.of("Character", "Warrior", "Mage", "Rogue"));
     
     // Instance Attributes:
     protected final String NAME;
+    protected final String CHARACTER_TYPE;
     protected int level;
-    protected Double maxHealth, health;
+    protected int maxHealth;
+    protected Double health;
     protected int maxMana, mana;
     protected int strength, intelligence, agility, defense;
     ArrayList<Ability> abilities;
     
-    // Constructor Method:
-    public Character(String name) { this(name, 1); }
+    // Constructor Methods:
+    public Character(String name) { this(name, 1, "Character"); }
 
-    public Character(String name, int level) {
+    public Character(String name, int level) { this(name, level, "Character"); }
+
+    public Character(String name, String characterType) { this(name, 1, characterType); }
+
+    public Character(String name, int level, String characterType) {
         this.NAME = name;
+
+        if (level <= 0) throw new IllegalArgumentException("The level cannot be less or equal to zero!");
         this.level = level;
-        this.maxHealth = 100.0; this.health = 100.0;
+
+        if (!VALID_CHARACTERS.contains(characterType)) throw new IllegalArgumentException(String.format("The '%s' character is invalid!"));
+        this.CHARACTER_TYPE = characterType;
+
+        this.maxHealth = 100; this.health = 100.0;
         this.maxMana = 50; this.mana = 50;
         this.strength = 10; this.intelligence = 10; this.agility = 10; this.defense = 5;
         this.abilities = new ArrayList<>();
+
+        if (level > 1) {
+            int count = 1;
+            while (count <= level) {
+                this.levelUp(false);
+                count++;
+            }
+        }
     }
 
     @Override
     public String levelUp() {
-        
+
         this.level += 1;
         this.maxHealth += 10;
         this.maxMana += 5;
@@ -32,10 +56,17 @@ public class Character extends Entity {
         this.intelligence += 1;
         this.agility += 1;
         this.defense += 1;
-        this.health = this.maxHealth;
+        this.health = Double.valueOf(this.maxHealth);
         this.mana = this.maxMana;
 
         return String.format("%s leveled up to level %d!", this.NAME, this.level);
+    }
+
+    public String levelUp(Boolean increaseLevel) {
+        if (increaseLevel) return this.levelUp();
+        
+        this.level--;
+        return this.levelUp();
     }
 
     @Override
@@ -70,4 +101,7 @@ public class Character extends Entity {
         if (this.abilities.contains(ability)) throw new IllegalArgumentException("This ability has already been learned!");
         this.abilities.add(ability);
     }
+
+    @Override
+    public String stats() { return String.format("%s: %s\nHP: %d\nMana: %d\nStrength: %d\nIntelligence: %d\nAgility: %d\nDefense: %d", this.CHARACTER_TYPE, this.NAME, this.maxHealth, this.maxMana, this.strength, this.intelligence, this.agility, this.defense); }
 }

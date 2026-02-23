@@ -3,8 +3,8 @@ public class Rogue extends Character {
     public Rogue(String name) { this(name, 1); }
 
     public Rogue(String name, int level) {
-        super(name, level);
-        this.maxHealth = 100.0; this.health = 100.0;
+        super(name, level, "Rogue");
+        this.maxHealth = 100; this.health = 100.0;
         this.maxMana = 60; this.mana = 60;
         this.strength = 12;
         this.intelligence = 8;
@@ -17,6 +17,8 @@ public class Rogue extends Character {
         String resultString = super.levelUp();
 
         this.agility += 2;
+        this.maxHealth += 5;
+        this.health = Double.valueOf(this.maxHealth);
 
         return resultString;
     }

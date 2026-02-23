@@ -3,8 +3,8 @@ public class Warrior extends Character {
     public Warrior(String name) { this(name, 1); }
 
     public Warrior(String name, int level) {
-        super(name, level);
-        this.maxHealth = 150.0; this.health = 150.0;
+        super(name, level, "Warrior");
+        this.maxHealth = 150; this.health = 150.0;
         this.maxMana = 30; this.mana = 30;
         this.strength = 15;
         this.intelligence = 5;
@@ -17,8 +17,8 @@ public class Warrior extends Character {
 
         this.strength += 2;
         this.health += 10;
-        this.health = this.maxHealth;
-        
+        this.health = Double.valueOf(this.maxHealth);
+
         return resultString;
     }
 
