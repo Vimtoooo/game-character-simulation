@@ -9,8 +9,10 @@ public class Character {
     int maxMana, mana;
     int strength, intelligence, agility, defense;
     ArrayList<Ability> abilities;
-
+    
     // Constructor Method:
+    public Character(String name) { this(name, 1); }
+
     public Character(String name, int level) {
         this.name = name;
         this.level = level;
