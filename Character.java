@@ -1,20 +1,20 @@
 import java.util.ArrayList;
 
-public class Character {
+public class Character extends Entity {
     
     // Instance Attributes:
-    String name;
-    int level;
-    Double maxHealth, health;
-    int maxMana, mana;
-    int strength, intelligence, agility, defense;
+    protected final String NAME;
+    protected int level;
+    protected Double maxHealth, health;
+    protected int maxMana, mana;
+    protected int strength, intelligence, agility, defense;
     ArrayList<Ability> abilities;
     
     // Constructor Method:
     public Character(String name) { this(name, 1); }
 
     public Character(String name, int level) {
-        this.name = name;
+        this.NAME = name;
         this.level = level;
         this.maxHealth = 100.0; this.health = 100.0;
         this.maxMana = 50; this.mana = 50;
@@ -33,14 +33,14 @@ public class Character {
         this.health = this.maxHealth;
         this.mana = this.maxMana;
 
-        return String.format("%s leveled up to level %d!", this.name, this.level);
+        return String.format("%s leveled up to level %d!", this.NAME, this.level);
     }
 
     public Double attack(Character target) {
         Double damage = this.strength * 0.8;
         Double damageDealt = target.takeDamage(damage);
 
-        System.out.println(String.format("%s attacks %s for %.1f damage", this.name, target.name, damageDealt));
+        System.out.println(String.format("%s attacks %s for %.1f damage", this.NAME, target.NAME, damageDealt));
         return damageDealt;
     }
 
