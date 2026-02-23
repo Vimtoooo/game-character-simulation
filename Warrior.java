@@ -11,19 +11,23 @@ public class Warrior extends Character {
         this.defense = 8;
     }
 
+    @Override
     public String levelUp() {
         String resultString = super.levelUp();
+
         this.strength += 2;
         this.health += 10;
         this.health = this.maxHealth;
+        
         return resultString;
     }
 
+    @Override
     public Double attack(Character target) {
         Double damage = this.strength * 1.2;
         Double damageDealt = target.takeDamage(damage);
 
-        System.out.println(String.format("%s attacks %s for %.1f damage", this.name, target.name, damageDealt));
+        System.out.println(String.format("%s attacks %s for %.1f damage", this.NAME, target.NAME, damageDealt));
         return damageDealt;
     }
 }
