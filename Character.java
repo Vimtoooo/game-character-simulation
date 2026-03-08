@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class Character extends Entity {
+public class Character {
 
     // Class Attribute
     private final List<String> VALID_CHARACTERS = new ArrayList<>(List.of("Character", "Warrior", "Mage", "Rogue"));
@@ -46,7 +46,6 @@ public class Character extends Entity {
         }
     }
 
-    @Override
     public String levelUp() {
 
         this.level += 1;
@@ -69,7 +68,6 @@ public class Character extends Entity {
         return this.levelUp();
     }
 
-    @Override
     public Double attack(Character target) {
         Double damage = this.strength * 0.8;
         Double damageDealt = target.takeDamage(damage);
@@ -78,7 +76,6 @@ public class Character extends Entity {
         return damageDealt;
     }
 
-    @Override
     public Double useAbility(int abilityIndex, Character target) {
         if (!(abilityIndex >= 0 && abilityIndex < this.abilities.size())) return 0.0;
 
@@ -86,22 +83,18 @@ public class Character extends Entity {
         return ability.use(this, target);
     }
 
-    @Override
     public Double takeDamage(Double amount) {
         Double effectiveDamage = Math.max(1.0, amount - this.defense * 0.5);
         this.health = Math.max(0, this.health - effectiveDamage);
         return effectiveDamage;
     }
 
-    @Override
     public Boolean isAlive() { return this.health > 0; }
 
-    @Override
     public void learnAbility(Ability ability) {
         if (this.abilities.contains(ability)) throw new IllegalArgumentException("This ability has already been learned!");
         this.abilities.add(ability);
     }
 
-    @Override
     public String stats() { return String.format("%s: %s\nHP: %d\nMana: %d\nStrength: %d\nIntelligence: %d\nAgility: %d\nDefense: %d", this.CHARACTER_TYPE, this.NAME, this.maxHealth, this.maxMana, this.strength, this.intelligence, this.agility, this.defense); }
 }
